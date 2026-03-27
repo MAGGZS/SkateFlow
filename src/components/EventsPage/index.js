@@ -539,7 +539,6 @@ const EventsPage = () => {
         {successMessage}
       </NotificationMessage>
       <EventsContainer>
-        <h1>Eventos</h1>
         <SearchAndButtonContainer>
           <SearchContainer>
             <SearchInput

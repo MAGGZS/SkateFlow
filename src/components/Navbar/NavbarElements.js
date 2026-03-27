@@ -7,8 +7,8 @@ import { motion } from 'framer-motion'
 
 
 export const Nav = styled.nav`
-    background: ${({$scrollNav}) => ($scrollNav ? '#fff' : 'transparent')};
-    height: 72px;
+    background: transparent;
+    height: auto;
     margin-top: 0;
     display: flex;
     justify-content: center;
@@ -18,33 +18,46 @@ export const Nav = styled.nav`
     top: 0;
     width: 100%;
     z-index: 10000;
-    transition: background 1.2s ease;
+    padding: 16px 24px;
+    
+    @media screen and (max-width: 768px) {
+        padding: 12px;
+    }
 `
 
 export const NavbarContainer = styled.div`
     display: flex;
     justify-content: space-between;
-    height: 72px;
+    align-items: center;
+    height: 60px;
     z-index: 1;
     width: 100%;
-    padding: 0 205px 0 165px;
-    max-width: none;
+    max-width: 1600px;
+    padding: 0 40px;
     position: relative;
+    background: ${({$scrollNav}) => ($scrollNav ? '#fff' : 'transparent')};
+    border-radius: 28px;
+    box-shadow: ${({$scrollNav}) => ($scrollNav ? '0 4px 12px rgba(0, 0, 0, 0.1)' : 'none')};
+    transition: all 1.2s ease;
     
     @media screen and (max-width: 1200px) {
-        padding: 0 80px 0 88px;
+        padding: 0 32px;
+        border-radius: 26px;
     }
     
     @media screen and (max-width: 960px) {
-        padding: 0 80px 0 88px;
+        padding: 0 24px;
+        border-radius: 24px;
     }
     
     @media screen and (max-width: 768px) {
-        padding: 0 12px 0 13.2px;
+        padding: 0 16px;
+        border-radius: 20px;
     }
     
     @media screen and (max-width: 480px) {
-        padding: 0 8px 0 8.8px;
+        padding: 0 12px;
+        border-radius: 18px;
     }
 `;
 
@@ -99,7 +112,7 @@ export const NavMenu = styled.ul`
 `;
 
 export const NavItem = styled.li`
-    height: 72px;
+    height: 60px;
 `;
 
 export const NavLinks = styled(LinkS)`
@@ -159,15 +172,16 @@ export const NavBtnLink = styled(LinkR)`
     color: ${({$scrollNav}) => ($scrollNav ? '#000' : '#fff')};
     font-size: 16px;
     outline: none;
-    border: ${({$scrollNav}) => ($scrollNav ? '1px solid #000' : '1px solid #fff')};
+    border: ${({$scrollNav}) => ($scrollNav ? 'none' : '1px solid #fff')};
     cursor: pointer;
     transition: all 0.3s ease;
     text-decoration: none;
     font-weight: bold;
 
     &:hover {
-        background: ${({$scrollNav}) => ($scrollNav ? '#000' : '#fff')};
-        color: ${({$scrollNav}) => ($scrollNav ? '#fff' : '#000')};
+        background: ${({$scrollNav}) => ($scrollNav ? 'transparent' : '#fff')};
+        color: ${({$scrollNav}) => ($scrollNav ? '#0d47a1' : '#000')};
+        border: ${({$scrollNav}) => ($scrollNav ? 'none' : '1px solid #fff')};
     }
 `;
 
@@ -183,7 +197,7 @@ export const ProfileButton = styled.button`
     color: ${({$scrollNav}) => ($scrollNav ? '#000' : '#fff')};
     font-size: 16px;
     outline: none;
-    border: ${({$scrollNav, $hasPhoto}) => ($hasPhoto ? 'none' : ($scrollNav ? '1px solid #000' : '1px solid #fff'))};
+    border: ${({$scrollNav, $hasPhoto}) => ($hasPhoto ? 'none' : ($scrollNav ? 'none' : '1px solid #fff'))};
     cursor: pointer;
     transition: all 0.3s ease;
     font-weight: bold;
@@ -193,6 +207,8 @@ export const ProfileButton = styled.button`
     &:hover {
         background: ${({$scrollNav, $hasPhoto}) => ($hasPhoto ? 'transparent' : ($scrollNav ? '#000' : '#fff'))};
         color: ${({$scrollNav, $hasPhoto}) => ($hasPhoto ? 'inherit' : ($scrollNav ? '#fff' : '#000'))};
+        border: ${({$hasPhoto}) => ($hasPhoto ? 'none' : '1px solid')};
+        border-color: ${({$scrollNav, $hasPhoto}) => ($hasPhoto ? 'transparent' : ($scrollNav ? '#000' : '#fff'))};
     }
 `;
 

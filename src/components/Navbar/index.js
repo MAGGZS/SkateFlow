@@ -119,11 +119,11 @@ const Navbar = ({ toggle, scrollNav: forceScrollNav }) => {
         
         <>
             <IconContext.Provider value={{ color: '#fff' }}>
-                <Nav $scrollNav={finalScrollNav}>
-                    <NavbarContainer>
+                <Nav>
+                    <NavbarContainer $scrollNav={finalScrollNav}>
                         <NavLeftSection>
                             <NavLogo to="/" onClick={toggleHome} $scrollNav={finalScrollNav}>
-                                <img src={finalScrollNav ? logoInvertSvg : logoSvg} alt="SkateFlow" style={{ height: '70px', transition: 'all 1.2s ease' }} />
+                                <img src={finalScrollNav ? logoInvertSvg : logoSvg} alt="SkateFlow" style={{ height: '58px', transition: 'all 1.2s ease' }} />
                             </NavLogo>
                             <NavMenu>
                                 <NavItem>
